@@ -1,35 +1,46 @@
-import { useState } from 'react';
-import './CategoryFilter.css';
+import { useEffect, useState } from "react";
+import PostagemService from "../../services/PostagemService"; // Importando o serviço
 
-const CategoryFilter = ({ categories, onCategoryChange, categoryColors = {} }) => {
-  const [activeCategory, setActiveCategory] = useState('all');
+const CategoryFilter = ({ onCategoryChange }) => {
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(false);
 
-  const handleCategoryClick = (category) => {
-    setActiveCategory(category);
-    onCategoryChange(category);
+  // Função para buscar categorias da API
+  const fetchCategories = async () => {
+    setLoading(true);
+    try {
+      const response = await PostagemService.findCategorias();
+      setCategories(response.data || []);
+    } catch (error) {
+      console.error("Erro ao carregar categorias", error);
+      setCategories([]);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  useEffect(() => {
+    fetchCategories();
+  }, []);
 
   return (
     <div className="category-filter">
-      <button
-        className={`category-btn ${activeCategory === 'all' ? 'active' : ''}`}
-        onClick={() => handleCategoryClick('all')}
+      <label htmlFor="category-select">Filtrar por Categoria</label>
+      <select
+        id="category-select"
+        onChange={(e) => onCategoryChange(e.target.value)}
       >
-        Todos
-      </button>
-      {categories.map(category => (
-        <button
-          key={category}
-          className={`category-btn ${activeCategory === category ? 'active' : ''}`}
-          onClick={() => handleCategoryClick(category)}
-          style={activeCategory === category && categoryColors[category] ? {
-            background: categoryColors[category],
-            borderColor: categoryColors[category]
-          } : {}}
-        >
-          {category}
-        </button>
-      ))}
+        <option value="all">Todas as Categorias</option>
+        {loading ? (
+          <option>Carregando...</option>
+        ) : (
+          categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.nome}
+            </option>
+          ))
+        )}
+      </select>
     </div>
   );
 };

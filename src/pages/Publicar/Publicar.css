@@ -327,6 +327,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 12px;
+  margin-bottom: 20px;
 }
 
 .genre-card {

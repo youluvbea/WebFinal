@@ -1,9 +1,59 @@
 import React, { useState } from 'react';
-import '../Login/Login.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import UsuarioService from "../../services/UsuarioService";
+import './Login.css';
 
 function Login() {
   const [isActive, setIsActive] = useState(false);
+  const navigate = useNavigate();
+
+  const goto = () => {
+    navigate("/home");
+  }
+
+  const backto = () => {
+    navigate("/");
+  }
+
+  const [formData, setFormData] = useState({});
+  const [message, setMessage] = useState();
+
+  const handleChange = (e) => {
+    const name = e.target.name;
+    const value = e.target.value;
+    setFormData(formData => ({ ...formData, [name]: value }))
+  }
+
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setMessage("");
+
+    UsuarioService.signin(formData.email, formData.password).then(
+      () => {
+        const userJson = localStorage.getItem("user");
+        const user = JSON.parse(userJson || '{}');
+        if (user.statusUsuario == 'ATIVO') {
+          navigate("/home");
+        } else if (user.statusUsuario == 'TROCAR_SENHA') {
+          navigate(`/newpass/` + user.id);
+          //window.location.reload(); ordnael@email.com.br
+        }
+
+      },
+      (error) => {
+        const respMessage =
+          (error.response &&
+            error.response.data &&
+            error.response.data.message) ||
+          error.message ||
+          error.toString();
+
+        setMessage(respMessage);
+      }
+
+    );
+  };
 
   return (
     <div className="Login">
@@ -26,7 +76,7 @@ function Login() {
         </div>
 
         <div className="form-container sign-in">
-          <form>
+          <form onSubmit={handleSubmit}>
             <h1>Entre</h1>
             <div className="social-icons">
               <a href="#" className="icon">G</a>
@@ -35,10 +85,20 @@ function Login() {
               <a href="#" className="icon">In</a>
             </div>
             <span>ou use seu e-mail e senha</span>
-            <input type="email" placeholder="Email" />
-            <input type="password" placeholder="Senha" />
+            <input type="email"
+              name="email"
+              value={formData.email || ""}
+              onChange={handleChange}
+              placeholder="Email" />
+
+            <input type="password"
+              name="password"
+              value={formData.password || ""}
+              onChange={handleChange}
+              placeholder="Senha" />
+
             <a href="#">Esqueceu sua senha?</a>
-            <Link to="/home" className='button' >Entrar</Link>
+            <button className='button' >Entrar</button>
           </form>
         </div>
 

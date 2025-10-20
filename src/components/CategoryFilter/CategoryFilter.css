@@ -1,31 +1,24 @@
 .category-filter {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-.category-btn {
-  padding: 8px 16px;
-  border: 1px solid #444;
-  background: #2d2d2d;
-  color: #fff;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.2s;
+.filter-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+label {
   font-size: 14px;
+  font-weight: bold;
 }
 
-.category-btn:hover {
-  background: #3d3d3d;
-}
-
-.category-btn.active {
-  background: #8b5cf6;
-  border-color: #8b5cf6;
-}
-
-.category-btn.active:first-child {
-  background: #16a34a;
-  border-color: #16a34a;
+select {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 14px;
 }

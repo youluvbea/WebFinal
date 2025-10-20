@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import Home from './pages/Home/Home'
@@ -14,25 +14,42 @@ import Publicar from './pages/Publicar/Publicar'
 import Perfil from './pages/Perfil/Perfil'
 import Notificacoes from './pages/Notificacoes/Notificacoes'
 import Configuracoes from './pages/Configuracoes/Configuracoes'
+import PostagemNova from "./pages/Publicar/PostagemNova";
+import Musics from "./pages/Musicas/Musics";
+import Films from "./pages/Filmes/Films";
+import ArtsDigitais from "./pages/ArtesDigitais/ArtsDigitais";
+import Obra from "./pages/Obras/Obra";
+import Fotografia from "./pages/Fotografias/Fotografia";
+
+const router = createBrowserRouter([
+  { path: "/home", element: <Home /> },
+  { path: "/musicas", element: <Musicas /> },
+  { path: "/musics/:id", element: <Musics /> },
+  { path: "/filmes", element: <Filmes /> },
+  { path: "/films/:id", element: <Films /> },
+  { path: "/arts-digitais/:id", element: <ArtsDigitais /> },
+  { path: "/artes-digitais", element: <ArtesDigitais /> },
+  { path: "/fotografias", element: <Fotografias /> },
+  { path: "/fotografia/:id", element: <Fotografia /> },
+  { path: "/obras", element: <Obras /> },
+  { path: "/obra/:id", element: <Obra /> },
+  { path: "/explorar", element: <Explorar /> },
+  { path: "/comunidade", element: <Comunidade /> },
+  { path: "/publicar", element: <Publicar /> },
+  { path: "/postagemnova", element: <PostagemNova /> },
+  { path: "/perfil", element: <Perfil /> },
+  { path: "/notificacoes", element: <Notificacoes /> },
+  { path: "/configuracoes", element: <Configuracoes /> },
+  { path: "/", element: <Login /> }
+], {
+  future: {
+    v7_startTransition: true,
+    v7_relativeSplatPath: true
+  }
+});
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-    <Routes>
-      <Route path="/home" element={<Home />}/>
-      <Route path="/musicas" element={<Musicas />}/>
-      <Route path="/filmes" element={<Filmes />}/>
-      <Route path="/artes-digitais" element={<ArtesDigitais />}/>
-      <Route path="/fotografias" element={<Fotografias />}/>
-      <Route path="/obras" element={<Obras />}/>
-      <Route path="/explorar" element={<Explorar />}/>
-      <Route path="/comunidade" element={<Comunidade />}/>
-      <Route path="/publicar" element={<Publicar />}/>
-      <Route path="/perfil" element={<Perfil />}/>
-      <Route path="/notificacoes" element={<Notificacoes />}/>
-      <Route path="/configuracoes" element={<Configuracoes />}/>
-      <Route path="/" element={<Login/>}/>
-    </Routes>
-    </BrowserRouter>
+    <RouterProvider router={router} />
   </StrictMode>,
 )

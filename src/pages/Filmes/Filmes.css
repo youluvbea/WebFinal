@@ -11,6 +11,9 @@
   padding: 24px 24px;
   background: linear-gradient(180deg, #23272f 60%, #7c3aed 100%);
   overflow-y: auto;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
 }
 
 .filmes-title {
